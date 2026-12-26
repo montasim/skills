@@ -2,7 +2,9 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { Button } from "@/components/ui/button"
 import { SupportKoriWidget } from "@/components/supportkori-widget"
+import { applyTheme } from "@/lib/theme"
 import appCss from "../styles.css?url"
 
 export const Route = createRootRoute({
@@ -15,8 +17,7 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      { name: "theme-color", content: "#C04A16" },
-      { name: "color-scheme", content: "light" },
+      { name: "color-scheme", content: "light dark" },
       {
         name: "keywords",
         content:
@@ -44,19 +45,14 @@ export const Route = createRootRoute({
     ],
   }),
   notFoundComponent: () => (
-    <main className="mx-auto flex min-h-[70vh] max-w-6xl flex-col items-start justify-center px-5 py-20 lg:px-10">
-      <p className="font-mono text-eyebrow tracking-[0.18em] text-brand uppercase">
-        404 / shelf miss
-      </p>
-      <h1 className="mt-4 max-w-2xl font-heading text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-page-title">
-        That skill is not on the shelf.
+    <main className="shell flex min-h-[70vh] grow flex-col items-start justify-center py-20">
+      <p className="text-sm font-medium text-brand">404</p>
+      <h1 className="mt-3 max-w-2xl text-page-title font-light">
+        That page does not exist.
       </h1>
-      <a
-        href="/"
-        className="mt-6 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-brand"
-      >
-        Return to the library
-      </a>
+      <Button asChild size="lg" className="mt-8">
+        <a href="/">Return to the library</a>
+      </Button>
     </main>
   ),
   shellComponent: RootDocument,
@@ -64,11 +60,25 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr">
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: `(${applyTheme})()` }}
+        />
+        <meta
+          name="theme-color"
+          content="#faf9f8"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#161929"
+          media="(prefers-color-scheme: dark)"
+        />
         <HeadContent />
       </head>
-      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-brand-soft selection:text-ink">
+      <body className="flex min-h-svh flex-col text-ink antialiased selection:bg-brand-soft selection:text-ink">
         <SiteHeader />
         {children}
         <SiteFooter />

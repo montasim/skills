@@ -1,16 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F7F7F5"/>
-  <g opacity=".09" stroke="#20242C"><path d="M0 40h1200M0 80h1200M0 120h1200M0 160h1200M0 200h1200M0 240h1200M0 280h1200M0 320h1200M0 360h1200M0 400h1200M0 440h1200M0 480h1200M0 520h1200M0 560h1200M0 600h1200"/><path d="M40 0v630M80 0v630M120 0v630M160 0v630M200 0v630M240 0v630M280 0v630M320 0v630M360 0v630M400 0v630M440 0v630M480 0v630M520 0v630M560 0v630M600 0v630M640 0v630M680 0v630M720 0v630M760 0v630M800 0v630M840 0v630M880 0v630M920 0v630M960 0v630M1000 0v630M1040 0v630M1080 0v630M1120 0v630M1160 0v630"/></g>
-  <g transform="translate(66 50) scale(2)">
-    <path d="M4.75 5.5h26v9h-26z" fill="#C04A16" stroke="#20242C" stroke-width="1.5"/>
-    <path d="M9.25 15.5h26v9h-26z" fill="#20242C" stroke="#20242C" stroke-width="1.5"/>
-    <path d="M4.75 25.5h26v9h-26z" fill="#E76F2E" stroke="#20242C" stroke-width="1.5"/>
-    <path d="M9 9h3v3H9zM14.5 10.5h12M28 18.5h3v3h-3zM13.5 20h12M9 29h3v3H9zM14.5 30.5h12" fill="#F7F7F5" stroke="#F7F7F5" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <defs>
+    <radialGradient id="dawn" cx=".1" cy="0" r=".8"><stop stop-color="#FDDCC8"/><stop offset="1" stop-color="#FDDCC8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dusk" cx="1" cy="1" r=".7"><stop stop-color="#DCE2F4"/><stop offset="1" stop-color="#DCE2F4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#FAF9F8"/><rect width="1200" height="630" fill="url(#dawn)"/><rect width="1200" height="630" fill="url(#dusk)"/>
+  <g transform="translate(70 62) scale(1.7)">
+  <rect width="40" height="40" rx="10.5" fill="#C04A16"/>
+  <path d="M12.5 7h10L31 15.5v15a2.5 2.5 0 0 1-2.5 2.5h-16a2.5 2.5 0 0 1-2.5-2.5v-21A2.5 2.5 0 0 1 12.5 7Z" fill="#fff"/>
+  <path d="M22.5 7 31 15.5h-6a2.5 2.5 0 0 1-2.5-2.5Z" fill="#FFB787"/>
+  <path d="m14.5 18.5 4 4-4 4M21 27h5.5" fill="none" stroke="#C04A16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="166" y="104" fill="#20242C" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">SKILLFOLIO</text>
-  <text x="70" y="260" fill="#20242C" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="700" letter-spacing="-5">Small files.</text>
-  <text x="70" y="355" fill="#C04A16" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="700" letter-spacing="-5">Serious leverage.</text>
-  <text x="74" y="425" fill="#667085" font-family="Arial, Helvetica, sans-serif" font-size="29">Field-tested skills for AI coding agents.</text>
-  <rect x="70" y="502" width="1060" height="58" fill="#FDE8D7" stroke="#20242C" stroke-width="3"/>
-  <text x="97" y="540" fill="#20242C" font-family="monospace" font-size="19" letter-spacing="3">PLAN DELIBERATELY  ◆  VERIFY THE EVIDENCE  ◆  SHIP REUSABLE JUDGMENT</text>
+  <text x="158" y="107.9" fill="#20242C" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" letter-spacing="-1"><tspan font-weight="600">Skill</tspan><tspan font-weight="300">folio</tspan></text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="300" letter-spacing="-3.12">
+    <text x="66" y="300" fill="#20242C">Small files.</text>
+    <text x="66" y="382.68" fill="#C04A16">Serious leverage.</text>
+  </g>
+  <text x="70" y="443.58000000000004" fill="#5C6370" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="29">Field-tested skills for AI coding agents.</text>
+  <g transform="translate(738 150) scale(1)">
+    <rect y="10" width="400" height="330" rx="24" fill="#4A2E1E" opacity=".08"/><rect width="400" height="330" rx="24" fill="#fff"/><rect x=".5" y=".5" width="399" height="329" rx="24" fill="none" stroke="#4A2E1E" stroke-opacity=".12"/>
+    <text x="32" y="46" fill="#20242C" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">SKILL.md</text><rect y="70" width="400" height="1.5" fill="#EDE8E4"/>
+    <rect x="32" y="100" width="58" height="12" rx="6" fill="#E76F2E"/><rect x="102" y="100" width="170" height="12" rx="6" fill="#D9DCE3"/><rect x="32" y="126" width="104" height="12" rx="6" fill="#E76F2E"/><rect x="148" y="126" width="210" height="12" rx="6" fill="#D9DCE3"/><rect x="32" y="152" width="250" height="12" rx="6" fill="#D9DCE3"/><rect x="32" y="192" width="180" height="12" rx="6" fill="#20242C"/><rect x="32" y="218" width="300" height="12" rx="6" fill="#D9DCE3"/>
+    <rect x="24" y="256" width="352" height="50" rx="12" fill="#1C2029"/><path d="m44 273 8 8-8 8" fill="none" stroke="#FF9F6B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="276" width="200" height="10" rx="5" fill="#fff"/>
+  </g>
 </svg>

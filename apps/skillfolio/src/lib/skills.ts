@@ -49,6 +49,7 @@ type CatalogEntry = Omit<
 type Discovery = {
   query?: string
   category?: string
+  platform?: string
 }
 
 export type SkillCatalog = {
@@ -56,9 +57,31 @@ export type SkillCatalog = {
   find: (slug: string) => Skill | undefined
   discover: (discovery?: Discovery) => readonly Skill[]
   categories: () => readonly string[]
+  platforms: () => readonly string[]
   featured: () => Skill
   summary: () => { total: number; stable: number; categories: number }
   routePaths: () => readonly string[]
+}
+
+/* the installers' --target names, from scripts/package-installer-runtime.mjs */
+const installTargets: Record<string, string> = {
+  "OpenAI Codex": "codex",
+  "Claude Code": "claude",
+  "Gemini CLI": "gemini",
+  "Google Antigravity": "antigravity",
+  "Antigravity CLI": "antigravity-cli",
+  ZCode: "zcode",
+  Cursor: "cursor",
+  "GitHub Copilot": "copilot",
+  OpenCode: "opencode",
+}
+
+/** The install command for one agent; unchanged when it takes no target. */
+export function installCommandFor(skill: Skill, platform: string) {
+  const target = installTargets[platform]
+  return target && skill.compatibility.includes(platform)
+    ? skill.installCommand.replace(/--target \S+/, `--target ${target}`)
+    : skill.installCommand
 }
 
 const requiredStrings = [
@@ -272,16 +295,21 @@ export function createSkillCatalog(value: unknown): SkillCatalog {
   const categoryList = Object.freeze([
     ...new Set(skills.map((skill) => skill.category)),
   ])
+  const platformList = Object.freeze([
+    ...new Set(skills.flatMap((skill) => skill.compatibility)),
+  ])
 
   return Object.freeze({
     list: () => skills,
     find: (slug) => skills.find((skill) => skill.slug === slug),
-    discover: ({ query = "", category = "All" } = {}) => {
+    discover: ({ query = "", category = "All", platform = "All" } = {}) => {
       const term = query.trim().toLowerCase()
       return Object.freeze(
         skills.filter((skill) => {
           const matchesCategory =
             category === "All" || skill.category === category
+          const matchesPlatform =
+            platform === "All" || skill.compatibility.includes(platform)
           const matchesQuery =
             !term ||
             [
@@ -294,11 +322,12 @@ export function createSkillCatalog(value: unknown): SkillCatalog {
               .join(" ")
               .toLowerCase()
               .includes(term)
-          return matchesCategory && matchesQuery
+          return matchesCategory && matchesPlatform && matchesQuery
         })
       )
     },
     categories: () => categoryList,
+    platforms: () => platformList,
     featured: () => featuredSkills[0],
     summary: () => ({
       total: skills.length,

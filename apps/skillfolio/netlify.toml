@@ -11,7 +11,7 @@
   VITE_SITE_URL = "https://skillfoliox.netlify.app"
 
 [[headers]]
-  for = "/skillfolio-preview-square-v3.png"
+  for = "/skillfolio-preview-square-v4.png"
 
   [headers.values]
     Cache-Control = "public, max-age=3600"

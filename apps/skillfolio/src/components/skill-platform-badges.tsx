@@ -1,5 +1,4 @@
 import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
 
 const visiblePlatformLimit = 2
 
@@ -14,20 +13,20 @@ const platformLabels: Record<string, string> = {
   OpenCode: "OpenCode",
 }
 
-function platformLabel(platform: string) {
+export function platformLabel(platform: string) {
   return platformLabels[platform] ?? platform
 }
 
 function platformBadgeClass(platform: string) {
   if (platform === "OpenAI Codex") {
-    return "border-ink/25 bg-ink/7 text-ink"
+    return "bg-ink/7 text-ink"
   }
 
   if (platform === "Claude Code") {
-    return "border-brand/25 bg-brand-soft/55 text-brand"
+    return "bg-brand-soft/60 text-brand"
   }
 
-  return "border-ink/15 bg-fog/70 text-ink/80"
+  return "bg-fog text-ink/80"
 }
 
 type SkillPlatformBadgesProps = {
@@ -54,23 +53,12 @@ export function SkillPlatformBadges({
   }`
 
   return (
-    <div className={cn("border-t border-ink/10 pt-4", className)}>
-      <p className="font-mono text-meta tracking-[0.14em] text-ink/55 uppercase">
-        {label}
-      </p>
-      <ul
-        className="mt-2 flex flex-wrap gap-1.5"
-        aria-label="Hosts with documented format compatibility"
-      >
+    <div className={className}>
+      <p className="mb-2 text-xs text-muted-foreground">{label}</p>
+      <ul className="flex flex-wrap gap-1.5" aria-label={label}>
         {visiblePlatforms.map((platform) => (
           <li key={platform}>
-            <Badge
-              variant="outline"
-              className={cn(
-                "font-mono text-meta font-medium tracking-[0.08em] uppercase",
-                platformBadgeClass(platform)
-              )}
-            >
+            <Badge variant="outline" className={platformBadgeClass(platform)}>
               {platformLabel(platform)}
             </Badge>
           </li>
@@ -79,7 +67,7 @@ export function SkillPlatformBadges({
           <li>
             <Badge
               variant="outline"
-              className="border-ink/18 bg-white font-mono text-meta font-medium tracking-[0.08em] text-ink/65 uppercase"
+              className="border-ink/15 text-muted-foreground"
               title={`Also documented for ${remainingPlatforms.join(", ")}`}
               aria-label={`Also documented for ${remainingPlatforms.join(", ")}`}
             >

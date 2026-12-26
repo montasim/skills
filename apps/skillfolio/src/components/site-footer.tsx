@@ -1,15 +1,29 @@
-import { BrandMark } from "@/components/brand-mark"
+import { BrandLogo } from "@/components/brand-mark"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-ink">
-      <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-5 py-9 text-sm sm:flex-row lg:px-10">
-        <p className="flex items-center gap-2 font-heading font-bold">
-          <BrandMark className="size-7" /> SKILLFOLIO © 2026
-        </p>
-        <p className="text-ink/60">
-          Reusable AI agent skills for real-world work.
-        </p>
+    <footer className="mt-auto border-t bg-card/60">
+      <div className="shell flex flex-col justify-between gap-8 pt-10 pb-24 sm:flex-row sm:items-center">
+        <div>
+          <BrandLogo />
+          <p className="mt-3 text-sm text-muted-foreground">
+            Small files. Serious leverage. © 2026
+          </p>
+        </div>
+        <nav
+          aria-label="Footer"
+          className="flex gap-6 text-sm text-muted-foreground *:flex *:min-h-11 *:items-center *:transition-colors *:hover:text-brand"
+        >
+          <a href="/#library">Library</a>
+          <a href="/#principles">Principles</a>
+          <a
+            href="https://github.com/montasim/skills"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
       </div>
     </footer>
   )

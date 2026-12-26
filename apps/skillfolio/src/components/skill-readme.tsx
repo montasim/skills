@@ -47,12 +47,12 @@ function resolveUrl(value: string | undefined, skill: Skill, image = false) {
 function markdownComponents(skill: Skill): Components {
   return {
     h1: ({ children }) => (
-      <h1 className="mt-0 mb-6 border-b border-ink/20 pb-4 font-heading text-xl leading-[1.35] font-semibold tracking-tight text-ink sm:text-2xl">
+      <h1 className="mt-0 mb-6 text-3xl leading-tight font-normal tracking-[-0.035em] text-ink sm:text-4xl">
         {children}
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="mt-12 mb-4 border-b border-ink/15 pb-3 font-heading text-lg leading-tight font-semibold tracking-tight text-ink sm:text-xl">
+      <h2 className="mt-12 mb-4 text-xl leading-tight font-medium tracking-tight text-ink sm:text-2xl">
         {children}
       </h2>
     ),
@@ -80,7 +80,7 @@ function markdownComponents(skill: Skill): Components {
       </a>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-5 border border-brand-soft bg-paper px-5 py-3 text-ink/70 [&>p]:my-0">
+      <blockquote className="my-5 rounded-lg bg-brand-soft/40 px-5 py-4 text-ink/70 [&>p]:my-0">
         {children}
       </blockquote>
     ),
@@ -100,39 +100,33 @@ function markdownComponents(skill: Skill): Components {
     ),
     code: ({ className, children }) => (
       <code
-        className={`rounded-none bg-fog px-1.5 py-0.5 font-mono text-[0.86em] text-ink ${className ?? ""}`}
+        className={`rounded-md bg-fog px-1.5 py-0.5 font-mono text-[0.86em] text-ink ${className ?? ""}`}
       >
         {children}
       </code>
     ),
     pre: ({ children }) => (
-      <pre className="my-5 overflow-x-auto border-2 border-ink bg-ink p-5 font-mono text-sm leading-7 text-paper shadow-[4px_4px_0_var(--color-brand-soft)] [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-inherit">
+      <pre className="my-5 overflow-x-auto rounded-lg bg-code p-5 font-mono text-sm leading-7 text-white [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-inherit">
         {children}
       </pre>
     ),
     table: ({ children }) => (
-      <div className="my-6 overflow-x-auto">
+      <div className="my-6 overflow-x-auto rounded-lg border">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           {children}
         </table>
       </div>
     ),
-    thead: ({ children }) => (
-      <thead className="bg-ink text-white">{children}</thead>
-    ),
+    thead: ({ children }) => <thead className="bg-fog">{children}</thead>,
     tbody: ({ children }) => (
       <tbody className="divide-y divide-ink/15">{children}</tbody>
     ),
-    tr: ({ children }) => <tr className="even:bg-paper">{children}</tr>,
+    tr: ({ children }) => <tr>{children}</tr>,
     th: ({ children }) => (
-      <th className="border border-ink/20 p-3 align-top font-semibold">
-        {children}
-      </th>
+      <th className="px-4 py-3 align-top font-medium">{children}</th>
     ),
     td: ({ children }) => (
-      <td className="border border-ink/20 p-3 align-top leading-6">
-        {children}
-      </td>
+      <td className="px-4 py-3 align-top leading-6">{children}</td>
     ),
     img: ({ src, alt }) => (
       <img
@@ -142,7 +136,7 @@ function markdownComponents(skill: Skill): Components {
         className="my-1 inline-block h-auto max-w-full"
       />
     ),
-    hr: () => <hr className="my-12 border-0 border-t-2 border-ink" />,
+    hr: () => <hr className="my-12" />,
   }
 }
 
@@ -181,10 +175,10 @@ export function SkillReadme({ skill }: SkillReadmeProps) {
   if (state.status === "error") {
     return (
       <div className="flex min-h-96 flex-col items-center justify-center px-6 py-16 text-center">
-        <span className="grid size-14 place-items-center border-2 border-ink bg-brand-soft text-brand">
+        <span className="grid size-14 place-items-center rounded-full bg-brand-soft/60 text-brand">
           <WarningCircleIcon />
         </span>
-        <h2 className="mt-5 font-heading text-lg font-semibold sm:text-xl">
+        <h2 className="mt-5 text-2xl font-light tracking-tight">
           README unavailable.
         </h2>
         <p className="mt-3 max-w-lg text-ink/60">
@@ -194,12 +188,11 @@ export function SkillReadme({ skill }: SkillReadmeProps) {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button
             variant="outline"
-            className="h-10 border-2 border-ink bg-white hover:bg-brand-soft"
             onClick={() => setAttempt((value) => value + 1)}
           >
             <RefreshIcon /> Retry
           </Button>
-          <Button asChild className="h-10 border-2 border-ink">
+          <Button asChild>
             <a href={skill.repository} target="_blank" rel="noreferrer">
               Open GitHub
             </a>
@@ -214,7 +207,7 @@ export function SkillReadme({ skill }: SkillReadmeProps) {
   }
 
   return (
-    <div className="w-full min-w-0 p-6 sm:p-10 lg:p-12">
+    <div className="w-full min-w-0 p-6 sm:p-10 lg:p-14">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={components}

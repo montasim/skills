@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { createSkillCatalog } from "./skills"
+import { createSkillCatalog, installCommandFor } from "./skills"
 
 function entry(overrides: Record<string, unknown> = {}) {
   return {
@@ -81,11 +81,14 @@ describe("Skill catalog", () => {
         featured: false,
         status: "Beta",
         repository: "https://github.com/example/seo-skill",
+        compatibility: ["OpenAI Codex", "Cursor"],
       }),
     ])
 
     expect(catalog.discover({ query: "longer example" })).toHaveLength(2)
     expect(catalog.discover({ category: "SEO" })).toHaveLength(1)
+    expect(catalog.discover({ platform: "Cursor" })).toHaveLength(1)
+    expect(catalog.platforms()).toEqual(["OpenAI Codex", "Cursor"])
     expect(catalog.summary()).toEqual({ total: 2, stable: 1, categories: 2 })
   })
 
@@ -107,6 +110,22 @@ describe("Skill catalog", () => {
     expect(skill.rawContentBaseUrl).toBe(
       "https://raw.githubusercontent.com/example/skills/main/skills/example-skill"
     )
+  })
+
+  it("writes the install command for the chosen agent", () => {
+    const [skill] = createSkillCatalog([
+      entry({
+        installCommand: "npx example-skill --target codex",
+        compatibility: ["OpenAI Codex", "Claude Code"],
+      }),
+    ]).list()
+    expect(installCommandFor(skill, "Claude Code")).toBe(
+      "npx example-skill --target claude"
+    )
+    expect(installCommandFor(skill, "Cursor")).toBe(skill.installCommand)
+
+    const [plain] = createSkillCatalog([entry()]).list()
+    expect(installCommandFor(plain, "OpenAI Codex")).toBe("npx example-skill")
   })
 
   it("rejects duplicate slugs", () => {

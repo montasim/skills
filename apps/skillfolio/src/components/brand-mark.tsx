@@ -2,11 +2,8 @@ import type { SVGProps } from "react"
 
 import { cn } from "@/lib/utils"
 
-type BrandMarkProps = SVGProps<SVGSVGElement> & {
-  className?: string
-}
-
-export function BrandMark({ className, ...props }: BrandMarkProps) {
+/** A skill file with a prompt inside. The same drawing as public/favicon.svg. */
+export function BrandMark({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 40 40"
@@ -15,32 +12,33 @@ export function BrandMark({ className, ...props }: BrandMarkProps) {
       className={cn("size-9", className)}
       {...props}
     >
+      <rect width="40" height="40" rx="10.5" fill="#C04A16" />
       <path
-        d="M4.75 5.5h26v9h-26z"
-        fill="#C04A16"
-        stroke="#20242C"
-        strokeWidth="1.5"
+        d="M12.5 7h10L31 15.5v15a2.5 2.5 0 0 1-2.5 2.5h-16a2.5 2.5 0 0 1-2.5-2.5v-21A2.5 2.5 0 0 1 12.5 7Z"
+        fill="#fff"
       />
+      <path d="M22.5 7 31 15.5h-6a2.5 2.5 0 0 1-2.5-2.5Z" fill="#FFB787" />
       <path
-        d="M9.25 15.5h26v9h-26z"
-        fill="#20242C"
-        stroke="#20242C"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M4.75 25.5h26v9h-26z"
-        fill="#E76F2E"
-        stroke="#20242C"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M9 9h3v3H9zM14.5 10.5h12M28 18.5h3v3h-3zM13.5 20h12M9 29h3v3H9zM14.5 30.5h12"
-        fill="#F7F7F5"
-        stroke="#F7F7F5"
-        strokeWidth="1.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        d="m14.5 18.5 4 4-4 4M21 27h5.5"
+        fill="none"
+        stroke="#C04A16"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
+  )
+}
+
+/** The mark with the name beside it. */
+export function BrandLogo() {
+  return (
+    <span className="flex items-center gap-2.5 text-xl tracking-tight">
+      <BrandMark />
+      <span>
+        <span className="font-semibold">Skill</span>
+        <span className="font-light">folio</span>
+      </span>
+    </span>
   )
 }

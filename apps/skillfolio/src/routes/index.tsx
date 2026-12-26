@@ -1,31 +1,23 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, createFileRoute } from "@tanstack/react-router"
 
-import { SkillPlatformBadges } from "@/components/skill-platform-badges"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { CopyButton } from "@/components/copy-button"
+import { SkillFilePreview } from "@/components/skill-file-preview"
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+  SkillPlatformBadges,
+  platformLabel,
+} from "@/components/skill-platform-badges"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import {
   ArrowDownIcon,
-  ArrowRightIcon,
-  FileDocIcon,
   GithubLogoIcon,
-  LayersIcon,
   PackageCheckIcon,
   SearchIcon,
   SearchXIcon,
-  ShieldCheckIcon,
-  TrendingUpIcon,
 } from "@/components/ui/icons"
 import { Input } from "@/components/ui/input"
-import { skillCatalog } from "@/lib/skills"
+import { installCommandFor, skillCatalog } from "@/lib/skills"
 import { publishing, site } from "@/lib/site"
 
 export const Route = createFileRoute("/")({
@@ -46,162 +38,104 @@ export const Route = createFileRoute("/")({
 })
 
 const categories = skillCatalog.categories()
+const platforms = skillCatalog.platforms()
 
 function App() {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("All")
+  const [platform, setPlatform] = useState("All")
 
-  const visibleSkills = skillCatalog.discover({ query, category })
-  const featuredSkill = skillCatalog.featured()
-  const catalogSummary = skillCatalog.summary()
+  const search = useRef<HTMLInputElement>(null)
+
+  // "/" jumps to the search, unless something is being typed or a dialog is open
+  useEffect(() => {
+    const jump = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey)
+        return
+      if (
+        event.target instanceof Element &&
+        event.target.closest("input, textarea, select, [role=dialog]")
+      )
+        return
+      event.preventDefault()
+      search.current?.focus()
+    }
+    addEventListener("keydown", jump)
+    return () => removeEventListener("keydown", jump)
+  }, [])
+
+  const visibleSkills = skillCatalog.discover({ query, category, platform })
 
   return (
     <main>
-      <section className="border-b-2 border-ink/10">
-        <div className="mx-auto grid max-w-[1440px] items-stretch gap-12 px-5 py-12 sm:py-16 lg:grid-cols-[1.12fr_.88fr] lg:gap-16 lg:px-10 lg:py-16 xl:gap-24">
-          <div className="flex animate-in flex-col justify-center duration-700 fade-in slide-in-from-bottom-3 motion-reduce:animate-none">
-            <p
-              className="mb-4 font-mono text-eyebrow tracking-[0.18em] text-brand uppercase"
-              style={{ fontSize: "0.8696875rem" }}
-            >
-              Montasim&apos;s agent skill portfolio / 2026
-            </p>
-            <h1
-              className="max-w-[850px] font-heading text-display font-semibold"
-              style={{ fontSize: "2.371875rem" }}
-            >
-              Small files.
-              <br />
-              <span className="text-brand">Serious leverage.</span>
-            </h1>
-            <p
-              className="mt-6 max-w-xl text-base leading-7"
-              style={{ fontSize: "1.265rem" }}
-            >
-              A curated portfolio of skills that teach AI agents how to do one
-              job exceptionally well.
-            </p>
-            <Button
-              asChild
-              variant="ghost"
-              className="mt-6 h-auto w-fit gap-4 p-0 font-heading text-sm font-bold tracking-wider hover:bg-transparent"
-              style={{ fontSize: "1.106875rem" }}
-            >
-              <a href="#library">
-                EXPLORE THE SHELF
-                <span className="grid size-11 place-items-center border-2 border-ink bg-brand-bright text-white transition-transform group-hover/button:translate-y-1">
-                  <ArrowDownIcon className="size-4" />
-                </span>
-              </a>
-            </Button>
-          </div>
-
-          <Card className="animate-in gap-0 rounded-none border border-ink/30 bg-white py-0 shadow-[0_18px_40px_-28px_rgba(32,36,44,0.42)] ring-0 duration-700 [animation-delay:140ms] [animation-fill-mode:both] fade-in slide-in-from-bottom-3 motion-reduce:animate-none">
-            <CardHeader className="p-6 sm:p-8">
-              <div>
-                <Badge
-                  variant="outline"
-                  className="rounded-none border-brand/25 bg-brand-soft/55 font-mono text-meta font-normal tracking-[0.16em] text-brand"
-                >
-                  QUICK STATS
-                </Badge>
-                <CardTitle className="mt-4 text-xl">Library snapshot</CardTitle>
-              </div>
-              <CardAction>
-                <Badge className="rounded-none border border-ink/20 bg-ink font-mono text-meta tracking-widest text-white">
-                  2026
-                </Badge>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col px-6 pb-6 sm:px-8 sm:pb-8">
-              <dl className="grid grid-cols-2 gap-3">
-                {[
-                  {
-                    label: "Skills published",
-                    value: String(catalogSummary.total).padStart(2, "0"),
-                    Icon: FileDocIcon,
-                  },
-                  {
-                    label: "Disciplines",
-                    value: String(catalogSummary.categories).padStart(2, "0"),
-                    Icon: LayersIcon,
-                  },
-                  {
-                    label: "Stable releases",
-                    value: String(catalogSummary.stable).padStart(2, "0"),
-                    Icon: ShieldCheckIcon,
-                  },
-                  {
-                    label: "Status",
-                    value: "Growing",
-                    Icon: TrendingUpIcon,
-                  },
-                ].map(({ label, value, Icon }) => (
-                  <div
-                    key={label}
-                    className="border border-ink/15 bg-paper/60 p-4 sm:p-5"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <dt className="font-mono text-meta tracking-[0.16em] text-ink/50 uppercase">
-                        {label}
-                      </dt>
-                      <Icon className="size-4 text-brand" aria-hidden="true" />
-                    </div>
-                    <dd className="mt-2 font-heading text-2xl font-semibold">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <Link
-                to="/skills/$slug"
-                params={{ slug: featuredSkill.slug }}
-                className="group mt-6 flex items-center justify-between gap-4 border border-ink/15 p-4 transition-colors hover:border-brand hover:bg-brand-soft/30"
-              >
-                <span>
-                  <span className="block font-mono text-meta tracking-[0.16em] text-brand uppercase">
-                    Featured now
-                  </span>
-                  <span className="mt-1 block font-semibold">
-                    {featuredSkill.name}
-                  </span>
-                </span>
-                <span className="grid size-10 shrink-0 place-items-center border border-ink/30 bg-brand-soft/55 transition-transform group-hover:translate-x-1">
-                  <ArrowRightIcon className="size-4" />
-                </span>
-              </Link>
-            </CardContent>
-          </Card>
+      <section className="shell grid items-center gap-12 pt-14 pb-20 lg:pt-20 lg:pb-28 xl:grid-cols-2 xl:gap-20">
+        <div className="animate-in duration-700 fade-in slide-in-from-bottom-3 motion-reduce:animate-none">
+          <h1 className="text-display font-light text-balance">
+            Teach your AI agent{" "}
+            <span className="text-brand">to do one job well.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            Skillfolio is a library of {skillCatalog.summary().total} skills for
+            Codex, Claude Code and other coding agents. Pick one, run its
+            install command, and your agent knows how to do the job.
+          </p>
+          <Button asChild size="lg" className="mt-8">
+            <a href="#library">
+              Browse skills{" "}
+              <ArrowDownIcon className="transition-transform group-hover/button:translate-y-1" />
+            </a>
+          </Button>
         </div>
+        <SkillFilePreview skill={skillCatalog.featured()} />
       </section>
 
-      <section
-        id="library"
-        className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-16 lg:px-10 lg:py-24"
-      >
-        <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
-          <div>
-            <p className="mb-4 font-mono text-eyebrow tracking-[0.18em] text-brand uppercase">
-              The working shelf
-            </p>
-            <h2 className="font-heading text-xl font-semibold tracking-tight sm:text-section-title">
-              Choose a capability.
-            </h2>
+      <section id="library" className="shell scroll-mt-24 pb-24">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <h2 className="text-section-title font-light">Choose a capability</h2>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <label className="relative">
+              <span className="sr-only">Agent</span>
+              <select
+                value={platform}
+                onChange={(event) => setPlatform(event.target.value)}
+                className="h-12 w-full cursor-pointer appearance-none rounded-full raise pr-11 pl-5 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-52 [&>option]:bg-popover [&>option]:text-foreground"
+              >
+                <option value="All">Any agent</option>
+                {platforms.map((item) => (
+                  <option key={item} value={item}>
+                    {platformLabel(item)}
+                  </option>
+                ))}
+              </select>
+              <ArrowDownIcon className="pointer-events-none absolute top-1/2 right-4.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            </label>
+            <label className="relative block w-full sm:flex-1 lg:w-72">
+              <span className="sr-only">Search skills</span>
+              <Input
+                ref={search}
+                type="search"
+                aria-keyshortcuts="/"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search skills"
+                className="peer pl-12"
+              />
+              <SearchIcon className="pointer-events-none absolute top-1/2 left-4.5 size-5 -translate-y-1/2 text-muted-foreground" />
+              <kbd
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-md border bg-muted px-2 py-0.5 font-sans text-xs text-muted-foreground peer-not-placeholder-shown:hidden! peer-focus:hidden! md:block"
+              >
+                /
+              </kbd>
+            </label>
           </div>
-          <label className="relative block w-full lg:w-80">
-            <span className="sr-only">Search skills</span>
-            <Input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search the shelf..."
-              className="h-12 rounded-none border border-ink/30 bg-white pr-11 font-mono shadow-none focus-visible:border-brand/70 focus-visible:ring-brand-soft"
-            />
-            <SearchIcon className="absolute top-1/2 right-4 size-4 -translate-y-1/2" />
-          </label>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2" aria-label="Filter skills">
+        <div
+          role="group"
+          className="mt-6 flex flex-wrap gap-2"
+          aria-label="Filter skills"
+        >
           {["All", ...categories].map((item) => (
             <Button
               key={item}
@@ -209,11 +143,6 @@ function App() {
               variant={category === item ? "default" : "outline"}
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
-              className={
-                category === item
-                  ? "rounded-none border border-ink/30 bg-ink px-4 text-white"
-                  : "rounded-none border border-ink/25 bg-white px-4 text-ink/80 hover:border-ink/40 hover:bg-brand-soft/55"
-              }
             >
               {item}
             </Button>
@@ -221,153 +150,139 @@ function App() {
         </div>
 
         {visibleSkills.length ? (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {visibleSkills.map((skill) => (
-              <Card
-                key={skill.slug}
-                className="min-h-[350px] gap-0 rounded-none border border-ink/30 bg-white py-0 shadow-[0_14px_30px_-24px_rgba(32,36,44,0.42)] ring-0 transition-all hover:-translate-y-0.5 hover:border-ink/45 hover:shadow-[0_18px_36px_-24px_rgba(32,36,44,0.5)]"
-              >
-                <CardHeader className="border-b border-ink/20 p-6">
-                  <div className="grid size-14 place-items-center border border-ink/35 bg-paper font-heading text-lg font-semibold text-ink/85">
-                    {skill.mark}
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {visibleSkills.map((skill, index) => {
+              const agent =
+                platform === "All" ? skill.compatibility[0] : platform
+              const command = installCommandFor(skill, agent)
+              const copyLabel = command.includes("--target")
+                ? `Copy install for ${platformLabel(agent)}`
+                : "Copy install command"
+              return (
+                <Card
+                  key={skill.slug}
+                  style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+                  className="relative rise gap-0 p-6 transition-transform duration-200 has-[h3_a:focus-visible]:outline-3 has-[h3_a:hover]:-translate-y-1"
+                >
+                  <div className="flex items-baseline justify-between gap-4 text-muted-foreground">
+                    <p>{skill.category}</p>
+                    <p>v{skill.version}</p>
                   </div>
-                  <CardAction>
-                    <Badge
-                      variant="outline"
-                      className="rounded-none border-ink/30 font-mono text-meta font-normal tracking-wider text-ink/75 uppercase"
+                  <h3 className="mt-2 text-xl leading-tight font-medium tracking-tight">
+                    {/* the link covers the whole card */}
+                    <Link
+                      to="/skills/$slug"
+                      params={{ slug: skill.slug }}
+                      viewTransition
+                      className="outline-none after:absolute after:inset-0"
                     >
-                      {skill.status} · v{skill.version}
-                    </Badge>
-                  </CardAction>
-                </CardHeader>
-                <CardContent className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-eyebrow tracking-widest text-brand uppercase">
-                    {skill.category}
-                  </p>
-                  <CardTitle className="mt-2 text-lg tracking-tight">
-                    {skill.name}
-                  </CardTitle>
-                  <CardDescription className="mt-3 leading-relaxed text-ink/65">
+                      {skill.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 mb-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
                     {skill.summary}
-                  </CardDescription>
+                  </p>
                   <SkillPlatformBadges
                     platforms={skill.compatibility}
-                    className="mt-5"
+                    className="mt-auto"
                   />
-                  <div className="mt-auto flex items-center justify-between gap-5 pt-8">
-                    <Button asChild variant="link" className="h-auto p-0">
-                      <Link to="/skills/$slug" params={{ slug: skill.slug }}>
-                        View skill <ArrowRightIcon />
-                      </Link>
-                    </Button>
+                  <div className="mt-5 flex items-center justify-between border-t pt-4">
+                    <CopyButton
+                      value={command}
+                      label={`${copyLabel}: ${skill.name}`}
+                      variant="ghost"
+                      className="relative z-1 -ml-4 px-4 text-brand"
+                    >
+                      {copyLabel}
+                    </CopyButton>
                     <Button
                       asChild
-                      variant="link"
-                      className="h-auto p-0 text-ink/65 hover:text-brand"
+                      variant="ghost"
+                      size="icon"
+                      className="relative z-1 -mr-2 text-muted-foreground"
                     >
                       <a
                         href={skill.packageUrl ?? skill.repository}
                         target="_blank"
                         rel="noreferrer"
+                        aria-label={
+                          skill.packageUrl
+                            ? `${skill.name} on npm`
+                            : `${skill.name} source on GitHub`
+                        }
                       >
                         {skill.packageUrl ? (
-                          <PackageCheckIcon />
+                          <PackageCheckIcon className="size-5" />
                         ) : (
-                          <GithubLogoIcon />
+                          <GithubLogoIcon className="size-5" />
                         )}
-                        {skill.packageUrl ? "npm package" : "GitHub source"}
                       </a>
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
-            ))}
+                </Card>
+              )
+            })}
           </div>
         ) : (
-          <Card
+          <div
             role="status"
             aria-live="polite"
-            className="mt-10 gap-0 rounded-none border border-ink/30 bg-white py-0 shadow-[0_14px_30px_-24px_rgba(32,36,44,0.42)] ring-0"
+            className="mt-10 grid justify-items-center py-16 text-center"
           >
-            <CardContent className="flex min-h-56 flex-col items-start gap-8 p-6 sm:p-8 md:flex-row md:items-center md:justify-between lg:p-10">
-              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-                <div className="grid size-14 shrink-0 place-items-center border-2 border-ink bg-brand-soft text-brand">
-                  <SearchXIcon className="size-6" />
-                </div>
-                <div>
-                  <p className="font-mono text-eyebrow tracking-[0.18em] text-brand uppercase">
-                    No matches
-                  </p>
-                  <h3 className="mt-2 font-heading text-lg font-semibold tracking-tight">
-                    Nothing on this shelf yet.
-                  </h3>
-                  <p className="mt-2 text-ink/60">
-                    Try another keyword or reset the shelf.
-                  </p>
-                </div>
-              </div>
-              <Button
-                variant="outline"
-                className="h-11 rounded-none border-2 border-ink bg-white px-5 hover:bg-brand-soft"
-                onClick={() => {
-                  setQuery("")
-                  setCategory("All")
-                }}
-              >
-                Reset shelf
-              </Button>
-            </CardContent>
-          </Card>
+            <span className="grid size-16 place-items-center rounded-full raise text-brand">
+              <SearchXIcon className="size-7" />
+            </span>
+            <h3 className="mt-6 text-section-title font-light">
+              No skills match
+            </h3>
+            <p className="mt-2 text-muted-foreground">
+              Try another keyword, or clear the filters.
+            </p>
+            <Button
+              variant="outline"
+              className="mt-6"
+              onClick={() => {
+                setQuery("")
+                setCategory("All")
+                setPlatform("All")
+              }}
+            >
+              Clear filters
+            </Button>
+          </div>
         )}
       </section>
 
-      <section
-        id="principles"
-        className="scroll-mt-16 border-y-2 border-ink bg-ink text-paper"
-      >
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[0.75fr_1.25fr]">
-          <div className="border-b-2 border-paper/20 p-8 lg:border-r-2 lg:border-b-0 lg:p-14">
-            <p className="font-mono text-eyebrow tracking-[0.18em] text-brand-soft uppercase">
-              What makes the cut
-            </p>
-            <h2 className="mt-4 font-heading text-xl font-semibold tracking-tight sm:text-section-title">
-              Built from work,
-              <br />
-              not theory.
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-3">
+      <section id="principles" className="shell scroll-mt-24 pb-24">
+        <div className="grid reveal gap-10 border-t pt-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:pt-20">
+          <h2 className="text-section-title font-light">
+            Built from work,
+            <br />
+            not theory
+          </h2>
+          <dl className="grid gap-8 sm:grid-cols-3">
             {[
               [
-                "01",
                 "Specific",
                 "One clear job, with boundaries that keep the agent focused.",
               ],
               [
-                "02",
                 "Tested",
                 "Shaped by real repositories, edge cases, and revision.",
               ],
               [
-                "03",
                 "Portable",
                 "Useful across projects without losing its point of view.",
               ],
-            ].map(([number, title, description]) => (
-              <article
-                key={title}
-                className="border-b border-paper/20 p-8 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0 lg:p-10"
-              >
-                <span className="font-mono text-brand-bright">{number}</span>
-                <h3 className="mt-8 font-heading text-lg font-semibold">
-                  {title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-paper/65">
+            ].map(([title, description]) => (
+              <div key={title}>
+                <dt className="text-lg font-medium tracking-tight">{title}</dt>
+                <dd className="mt-2 leading-relaxed text-muted-foreground">
                   {description}
-                </p>
-              </article>
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
     </main>

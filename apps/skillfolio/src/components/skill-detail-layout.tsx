@@ -17,13 +17,11 @@ export function SkillDetailLayout({
 }: SkillDetailLayoutProps) {
   return (
     <main aria-label={label}>
-      <section className="border-b border-ink/20">
-        <div className="mx-auto grid max-w-[1380px] items-end gap-10 px-5 py-12 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-14">
-          {hero}
-          {install}
-        </div>
+      <section className="shell grid items-end gap-10 pt-8 pb-14 lg:pt-12 lg:pb-20 xl:grid-cols-2 xl:gap-20">
+        <div className="min-w-0">{hero}</div>
+        <div className="min-w-0">{install}</div>
       </section>
-      <section className="mx-auto grid max-w-[1380px] items-start gap-8 px-5 py-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-12 lg:px-10 lg:py-16">
+      <section className="shell grid items-start gap-10 pb-20 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
         {sidebar}
         {document}
       </section>

@@ -35,7 +35,7 @@ export function createSiteIdentity(url = defaultSiteUrl): SiteIdentity {
     author: "Montasim",
     url: siteUrl.replace(/\/$/, ""),
     image: Object.freeze({
-      path: "/skillfolio-preview-square-v3.png",
+      path: "/skillfolio-preview-square-v4.png",
       type: "image/png",
       width: 1200,
       height: 1200,
